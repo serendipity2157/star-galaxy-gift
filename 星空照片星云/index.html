@@ -192,8 +192,6 @@
   <div class="sky-glow"></div>
 </div>
 
-<div style="position:fixed;bottom:4px;left:6px;z-index:9999;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:5px;pointer-events:none">BUILD 1205-a</div>
-
 <div id="info">
   <h1>你 的 照 片 · 散 落 在 星 空 里</h1>
   <p>拖动旋转 · 滚轮缩放 · 点击照片放大</p>
@@ -452,9 +450,6 @@ lb.querySelector('.close').addEventListener('click', closeLB);
 lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLB();
-  if (e.key === 'a' || e.key === 'A' || e.key === 'x' || e.key === 'X') {
-    const a = document.querySelector('.sky'); if (a) a.style.display = (a.style.display === 'none' ? '' : 'none');
-  }
 });
 
 /* ---------- 音乐（WebAudio 合成，无需音频文件） ---------- */
