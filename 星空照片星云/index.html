@@ -203,8 +203,7 @@
   <button data-mode="sphere" class="active">星云</button>
   <button data-mode="helix">螺旋</button>
   <button data-mode="grid">画廊</button>
-  <button data-mode="table">心形</button>
-  <button id="btnFinale" class="finale">💗 心意</button>
+  <button id="btnFinale" class="finale">✦ 彩蛋</button>
 </div>
 
 <div id="lightbox">
@@ -365,7 +364,6 @@ function init() {
       btn.classList.add('active');
       currentMode = btn.dataset.mode;
       transform(targets[currentMode], 1600);
-      if (currentMode === 'table') setTimeout(() => openFinale(), 900);
     });
   });
 
