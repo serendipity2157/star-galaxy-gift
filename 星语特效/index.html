@@ -105,7 +105,7 @@
   /* 开场提示 */
   #enter {
     position: absolute; inset: 0; z-index: 20;
-    background-image: linear-gradient(rgba(2,4,9,.55), rgba(20,8,20,.6)), url(bg3.jpg);
+    background-image: linear-gradient(rgba(2,4,9,.55), rgba(20,8,20,.6)), url(bg3.jpg?v=3);
     background-size: cover; background-position: center;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
@@ -421,7 +421,7 @@
   function finale() {
     setTimeout(function () {
       var bd = document.getElementById('backdrop');
-      bd.style.backgroundImage = 'url(bg1.jpg)';
+      bd.style.backgroundImage = 'url(bg1.jpg?v=3)';
       bd.classList.add('on');
       document.getElementById('canvas').style.transition = 'opacity 1.6s';
       document.getElementById('canvas').style.opacity = '0.22';
