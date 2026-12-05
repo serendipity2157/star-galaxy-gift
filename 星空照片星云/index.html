@@ -164,6 +164,19 @@
   #enter .t2 { color: rgba(220,235,255,.85); font-size: 14px; letter-spacing: 2px; }
   #enter .t3 { color: rgba(180,200,230,.5); font-size: 12px; letter-spacing: 1px; }
 
+  #menu button.finale {
+    background: linear-gradient(135deg, rgba(255,110,160,.35), rgba(180,120,255,.28));
+    border: 1px solid rgba(255,150,190,.6);
+    color: #ffe9f2; box-shadow: 0 0 18px rgba(255,110,160,.35);
+    animation: fglow 2.4s ease-in-out infinite;
+  }
+  #menu button.finale:hover { box-shadow: 0 0 30px rgba(255,110,160,.75); }
+  @keyframes fglow { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  #lightbox .lbcap.solo {
+    font-size: clamp(20px, 4.4vw, 30px); letter-spacing: .18em; line-height: 1.9;
+    color: #ffeef6; text-shadow: 0 0 22px rgba(255,120,170,.75), 0 0 50px rgba(190,140,255,.45);
+  }
+
   @media (max-width: 640px) {
     .element { width: 92px; height: 92px; padding: 4px; border-radius: 8px; }
     #info { padding-top: 20px; }
@@ -180,7 +193,7 @@
 </div>
 
 <div id="info">
-  <h1>我 们 的 照 片 · 散 落 在 星 空 里</h1>
+  <h1>你 的 照 片 · 散 落 在 星 空 里</h1>
   <p>拖动旋转 · 滚轮缩放 · 点击照片放大</p>
 </div>
 
@@ -191,6 +204,7 @@
   <button data-mode="helix">螺旋</button>
   <button data-mode="grid">画廊</button>
   <button data-mode="table">心形</button>
+  <button id="btnFinale" class="finale">💗 心意</button>
 </div>
 
 <div id="lightbox">
@@ -351,6 +365,7 @@ function init() {
       btn.classList.add('active');
       currentMode = btn.dataset.mode;
       transform(targets[currentMode], 1600);
+      if (currentMode === 'table') setTimeout(() => openFinale(), 900);
     });
   });
 
@@ -377,7 +392,9 @@ function init() {
     if (!el) return;
     const img = el.querySelector('img');
     if (!img) return;
-    openLB(img.src, '');
+    const fn = (img.getAttribute('src') || '').split('/').pop();
+    const isHero = PHOTOS.indexOf('photos/' + fn) === 0;
+    openLB(img.src, isHero ? (typeof FINAL_TEXT !== 'undefined' ? FINAL_TEXT : '') : '');
   });
 
   addEventListener('resize', onResize);
@@ -423,8 +440,10 @@ function render() { renderer.render(scene, camera); }
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
 const lbCap = lb.querySelector('.lbcap');
-function openLB(src, cap) {
+function openLB(src, cap, big) {
   lbImg.src = src;
+  lbCap.classList.toggle('solo', !!big);
+  lbImg.style.maxHeight = big ? '52vh' : '78vh';
   lbCap.textContent = cap || '';
   lb.classList.add('on');
 }
@@ -470,7 +489,9 @@ enter.addEventListener('touchstart', startAll, { passive: true });
 window.__start = startAll;
 
 /* ---------- 弹窗汇总卡（可选彩蛋） ---------- */
-window.showFinale = function () { openLB(FINAL_IMAGE, FINAL_TEXT); };
+function openFinale() { openLB(FINAL_IMAGE, FINAL_TEXT, true); }
+window.showFinale = openFinale;
+document.getElementById('btnFinale').addEventListener('click', openFinale);
 </script>
 </body>
 </html>
