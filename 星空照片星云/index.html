@@ -244,7 +244,7 @@ const PHOTOS = [
   'photos/41.jpg','photos/42.jpg'
 ];
 const CARD_COUNT = 199;                  // 卡片总数（建议 120~200，太多会卡）
-const FINAL_IMAGE = 'img/c.png';         // 最后一张"告白卡"图片（换成你们的合照最好）
+const FINAL_IMAGE = 'img/c.png?v=2';         // 最后一张"告白卡"图片（换成你们的合照最好）
 const FINAL_TEXT  = '平生偏爱赏芳华，心向清风慕美霞。';  // 点开汇总时说的话
 /* =================================================== */
 
@@ -262,7 +262,7 @@ function buildPhotoList(n) {
   return out.slice(0, n);
 }
 
-const photoList = buildPhotoList(CARD_COUNT);
+const photoList = buildPhotoList(CARD_COUNT).map(p => p.split('?')[0] + '?v=2');
 const personArray = photoList.map(src => ({ image: src }));
 
 /* ---------- three.js 场景 ---------- */
@@ -450,7 +450,12 @@ function openLB(src, cap, big) {
 function closeLB() { lb.classList.remove('on'); }
 lb.querySelector('.close').addEventListener('click', closeLB);
 lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'a' || e.key === 'A' || e.key === 'x' || e.key === 'X') {
+    const a = document.querySelector('.sky'); if (a) a.style.display = (a.style.display === 'none' ? '' : 'none');
+  }
+});
 
 /* ---------- 音乐（WebAudio 合成，无需音频文件） ---------- */
 let audioCtx = null, musicOn = false;
