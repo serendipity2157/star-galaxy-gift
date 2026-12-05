@@ -157,8 +157,8 @@
 
   <div id="finale">
     <div class="heartbig">♥</div>
-    <div class="big">遇 见 你 · 是 我 最 好 的 运 气</div>
-    <div class="sub">往后的每一个夜晚<br>我都想和你一起，抬头看同一片星空</div>
+    <div class="big">美霞，和我在一起好吗？</div>
+    <div class="sub">星河滚烫，你是人间理想<br>人海冷漠，你是人间炙热<br>皓月清凉，你是人间曙光<br>万物生长，你是四月朝阳<br>满树繁华，你是心之所向</div>
     <div class="sig">—— 一直喜欢你的 · 路垚</div>
   </div>
 
@@ -176,21 +176,20 @@
   /* ================== 可自定义区域 ================== */
   // 点击屏幕依次显示的句子，按顺序出现，最后一句停留
   const TEXTS = [
-    '你好呀',
-    '这个世界上',
-    '有七十多亿人',
-    '我偏偏',
-    '只想和你',
-    '看同一片星空',
-    '往后余生',
-    '风雪是你',
-    '平淡是你',
-    '清贫也是你',
-    '荣华也是你',
-    '我喜欢你 ❤'
+    '星河滚烫',
+    '你是人间理想',
+    '人海冷漠',
+    '你是人间炙热',
+    '皓月清凉',
+    '你是人间曙光',
+    '万物生长',
+    '你是四月朝阳',
+    '满树繁华',
+    '你是心之所向',
+    '美霞，和我在一起好吗？'
   ];
   const MY_NAME   = '路垚';       // 你的名字
-  const HER_NAME  = '最特别的你';  // 对方的名字
+  const HER_NAME  = '美霞';  // 对方的名字
   /* ================================================= */
 
   const cvs = document.getElementById('canvas');
@@ -202,7 +201,7 @@
   let idx = 0;
   let started = false;
   const particles = [];
-  const PARTICLE_NUM = 3600;
+  const PARTICLE_NUM = 5200;
 
   function resize() {
     W = window.innerWidth;
@@ -257,14 +256,18 @@
     offc.textAlign = 'center';
     offc.textBaseline = 'middle';
     offc.font = 'bold ' + textSize + 'px "PingFang SC","Microsoft YaHei",sans-serif';
-    offc.fillText(text, w / 2, h / 2);
 
+    const lines = String(text).split('\n');
+    let maxW = 0;
+    for (const ln of lines) maxW = Math.max(maxW, offc.measureText(ln).width);
     // 文本太长则自动缩小
-    let tw = offc.measureText(text).width;
-    if (tw > W * 0.9) {
-      textSize = textSize * (W * 0.9 / tw);
+    if (maxW > W * 0.9) {
+      textSize = textSize * (W * 0.9 / maxW);
       offc.font = 'bold ' + textSize + 'px "PingFang SC","Microsoft YaHei",sans-serif';
     }
+    const lh = textSize * 1.45;
+    const y0 = h / 2 - (lines.length - 1) * lh / 2;
+    lines.forEach(function (ln, i) { offc.fillText(ln, w / 2, y0 + i * lh); });
 
     const data = offc.getImageData(0, 0, w, h).data;
     const pts = [];
